@@ -1,0 +1,32 @@
+{% extends "base_travel.html" %}
+
+{% block title %}Add New Destination{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h2 class="card-title text-center mb-4">Add a New Destination to Your List</h2>
+    <form method="POST" action="{{ url_for('add_destination') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label"><i class="fas fa-map-marker-alt me-2"></i>Destination Name:</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ name or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="region" class="form-label"><i class="fas fa-globe-americas me-2"></i>Region (e.g., Europe, Asia):</label>
+            <input type="text" class="form-control" id="region" name="region" value="{{ region or '' }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label"><i class="fas fa-align-left me-2"></i>Description:</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required>{{ description or '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label"><i class="fas fa-image me-2"></i>Image Filename (e.g., 'paris.jpg'):</label>
+            <input type="text" class="form-control" id="image" name="image" value="{{ image or '' }}" placeholder="Optional: Leave blank for default image">
+            <div class="form-text">Place image files in `static/images/destinations/` folder.</div>
+        </div>
+        <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-plus me-2"></i>Add Destination</button>
+            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

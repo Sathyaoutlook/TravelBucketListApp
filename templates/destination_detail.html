@@ -1,0 +1,29 @@
+{% extends "base_travel.html" %}
+
+{% block title %}{{ destination.name }}{% endblock %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <div class="row g-0">
+        <div class="col-md-5 text-center">
+            {% if destination.image %}
+                <img src="{{ url_for('static', filename='images/destinations/' + destination.image) }}" class="img-fluid rounded-start destination-image-detail" style="height: 300px; object-fit: cover;" alt="{{ destination.name }}">
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <div class="card-body ps-md-4">
+                <h1 class="card-title display-5 mb-2">{{ destination.name }}</h1>
+                <p class="card-text lead mb-3">
+                    <span class="badge badge-region">{{ destination.region }}</span>
+                </p>
+                <p class="card-text text-muted mb-4">{{ destination.description }}</p>
+                <p class="card-text">
+                    <small class="text-muted">Added to list on: {{ destination.added_date.strftime('%Y-%m-%d %H:%M') }}</small>
+                </p>
+                <hr class="my-4">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
